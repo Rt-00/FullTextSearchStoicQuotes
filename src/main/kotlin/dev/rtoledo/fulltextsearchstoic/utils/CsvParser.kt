@@ -13,10 +13,16 @@ data class NoteCsvRow(
 
 object CsvParser {
   fun parse(input: InputStream): Sequence<NoteCsvRow> {
+    val csvFormater = CSVFormat.DEFAULT.builder()
+      .setHeader("Quote", "Author", "Book", "Tags")
+      .setSkipHeaderRecord(true)
+      .setTrim(true)
+      .get()
+
     val csvParser = CSVParser.parse(
       input,
       Charsets.UTF_8,
-      CSVFormat.DEFAULT.builder().setSkipHeaderRecord(true).setTrim(true).get()
+      csvFormater
     )
 
     return csvParser.records.asSequence().map { rec ->
