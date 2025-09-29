@@ -1,9 +1,11 @@
 package dev.rtoledo.fulltextsearchstoic.services
 
+import dev.rtoledo.fulltextsearchstoic.models.Note
 import dev.rtoledo.fulltextsearchstoic.repositories.NoteRepository
 import dev.rtoledo.fulltextsearchstoic.utils.CsvParser
 import dev.rtoledo.fulltextsearchstoic.utils.NoteCsvRow
 import jakarta.transaction.Transactional
+import org.springframework.data.domain.Pageable
 import org.springframework.jdbc.core.BatchPreparedStatementSetter
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.stereotype.Service
@@ -15,6 +17,10 @@ class NoteService(
   private val repo: NoteRepository,
   private val jdbcTemplate: JdbcTemplate
 ) {
+  fun search(q: String, pageable: Pageable): List<Note> {
+    return repo.search(q, pageable)
+  }
+
   fun count(): Long = repo.count()
 
   @Transactional
@@ -58,4 +64,6 @@ class NoteService(
 
     println("[IMPORT] Batch $batchNumber inserted with ${rows.size} notes")
   }
+
+  fun listAll(): List<Note> = repo.findAll()
 }
